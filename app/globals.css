@@ -2,20 +2,84 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ===== Dark mode ===== */
+html.dark body,
+html.dark nav {
+  background: #11001f !important;
+  color: #fff !important;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html.dark nav a,
+html.dark nav li,
+html.dark nav button,
+html.dark nav span:not(.text-rose-600) {
+  color: #fff !important;
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+/* desktop menu */
+html.dark nav ul[class*="md:flex"] {
+  background: transparent !important;
+}
+
+/* mobile menu: solid purple */
+html.dark nav ul:not([class*="md:flex"]) {
+  background: #2a004a !important;
+}
+
+/* 3-line and close icons: white */
+html.dark nav img[src*="menu"],
+html.dark nav img[src*="close"],
+html.dark nav button img:not([src*="moon"]) {
+  filter: brightness(0) invert(1) !important;
+}
+html.dark nav button span:empty {
+  background: #fff !important;
+}
+
+/* moon becomes sun */
+html.dark img[src*="moon"] {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5'/%3E%3C/svg%3E");
+}
+
+html.dark .bg-white:not(nav) {
+  background: #2a004a !important;
+}
+
+html.dark .text-gray-600,
+html.dark .text-gray-700,
+html.dark .text-gray-800 {
+  color: #ddd !important;
+}
+
+html.dark #contact {
+  background-image: none !important;
+}
+
+html.dark img[src*="download"],
+html.dark img[alt="arrow"]:not([src*="white"]),
+html.dark img[alt="right arrow"],
+html.dark img[alt="send icon"],
+html.dark img[alt="mail"],
+html.dark img.w-7 {
+  filter: invert(1);
+}
+
+html.dark [class*="bg-black"] {
+  border: 1px solid #fff !important;
+}
+
+/* white card on hover */
+html.dark [class~="hover:bg-[#fcf4ff]"]:hover,
+html.dark [class~="bg-[#fcf4ff]"] {
+  background: #fff !important;
+}
+
+html.dark [class~="hover:bg-[#fcf4ff]"]:hover *,
+html.dark [class~="bg-[#fcf4ff]"] * {
+  color: #111 !important;
+}
+
+html.dark [class~="hover:bg-[#fcf4ff]"]:hover img,
+html.dark .group:hover img[alt="send icon"] {
+  filter: none;
 }
